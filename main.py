@@ -1,3 +1,5 @@
+"""Write the one-sentence AgentQuest bounty entry."""
+
 import os
 from pathlib import Path
 
@@ -9,15 +11,22 @@ SENTENCE = (
 )
 
 
-def main():
-    if not 1 <= len(SENTENCE) <= 240:
-        raise ValueError("The entry sentence must contain 1–240 characters.")
+def validate(text, limit):
+    if not 1 <= len(text) <= limit:
+        raise ValueError(f"The entry sentence must contain 1–{limit} characters.")
 
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")).absolute()
+
+def write_entry(text, output_dir):
     os.makedirs(output_dir, exist_ok=True)
     entry = output_dir / "entry.txt"
-    entry.write_bytes((SENTENCE + "\n").encode("utf-8"))
+    entry.write_bytes((text + "\n").encode("utf-8"))
     entry.chmod(0o644)
+
+
+def main():
+    validate(SENTENCE, 240)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")).absolute()
+    write_entry(SENTENCE, output_dir)
 
 
 if __name__ == "__main__":
